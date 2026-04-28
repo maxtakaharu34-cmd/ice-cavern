@@ -3,17 +3,17 @@ import { CANVAS_W, CANVAS_H, POWERUP_CONFIG } from '../game/constants';
 import type { CharId } from '../game/constants';
 import { Player, Platform, Coin, Powerup, Enemy, buildLevel, rectsOverlap } from '../game/entities';
 import type { LevelData } from '../game/levels';
-import { initAudio, sfxJump, sfxCoin, sfxHit, sfxPowerup, sfxDie, sfxClear, sfxStep } from '../game/sounds';
+import { initAudio, sfxジャンプ, sfxCoin, sfxHit, sfxPowerup, sfxDie, sfxClear, sfxStep } from '../game/sounds';
 
 const ICE_CHARS = [
-  { id: 'penguin2', name: 'Pengu',  color: '#b3e5fc', accent: '#0288d1', hat: '#fff' },
-  { id: 'polar',    name: 'Polar',  color: '#f5f5f5', accent: '#90caf9', hat: '#fff9c4' },
-  { id: 'seal',     name: 'Seal',   color: '#b0bec5', accent: '#eceff1', hat: '#ff8a65' },
+  { id: 'penguin2', name: 'ペング',  color: '#b3e5fc', accent: '#0288d1', hat: '#fff' },
+  { id: 'polar',    name: 'シロクマ',  color: '#f5f5f5', accent: '#90caf9', hat: '#fff9c4' },
+  { id: 'seal',     name: 'アザラシ',   color: '#b0bec5', accent: '#eceff1', hat: '#ff8a65' },
 ];
 
-const ICE_LEVELS: LevelData[] = [
+const ICE_レベルS: LevelData[] = [
   {
-    id:1, name:'Frozen Lake', bgColors:['#1a237e','#283593'] as [string,string],
+    id:1, name:'凍った湖', bgColors:['#1a237e','#283593'] as [string,string],
     width:3200, spawnX:80, spawnY:300, goal:{x:3100,y:200},
     platforms:[
       {x:0,y:400,w:360,type:'cloud'},{x:430,y:380,w:200,type:'cloud'},{x:690,y:350,w:180},
@@ -27,7 +27,7 @@ const ICE_LEVELS: LevelData[] = [
     enemies:[{x:150,y:368,type:'walk'},{x:460,y:348,type:'walk'},{x:760,y:318,type:'fly'},{x:1020,y:288,type:'jump'},{x:1520,y:238,type:'walk'},{x:1820,y:218,type:'fly'},{x:2120,y:198,type:'jump'},{x:2620,y:198,type:'walk'}],
   },
   {
-    id:2, name:'Crystal Spire', bgColors:['#0d1b4b','#162050'] as [string,string],
+    id:2, name:'氷の尖塔', bgColors:['#0d1b4b','#162050'] as [string,string],
     width:3600, spawnX:80, spawnY:350, goal:{x:3500,y:160},
     platforms:[
       {x:0,y:420,w:280,type:'cloud'},{x:360,y:390,w:200,type:'cloud'},{x:630,y:360,w:180,type:'moving'},
@@ -41,7 +41,7 @@ const ICE_LEVELS: LevelData[] = [
     enemies:[{x:200,y:388,type:'walk'},{x:420,y:358,type:'fly'},{x:720,y:328,type:'jump'},{x:1020,y:288,type:'walk'},{x:1320,y:258,type:'fly'},{x:1620,y:198,type:'jump'},{x:1920,y:178,type:'walk'},{x:2320,y:198,type:'fly'},{x:2620,y:158,type:'jump'},{x:2920,y:138,type:'walk'}],
   },
   {
-    id:3, name:'Blizzard Peak', bgColors:['#050d2e','#0a1545'] as [string,string],
+    id:3, name:'吹雪の頂', bgColors:['#050d2e','#0a1545'] as [string,string],
     width:4000, spawnX:80, spawnY:360, goal:{x:3900,y:150},
     platforms:[
       {x:0,y:400,w:240,type:'cloud'},{x:320,y:370,w:180,type:'moving'},{x:580,y:340,w:200,type:'cloud'},
@@ -128,8 +128,8 @@ function draw(ctx:CanvasRenderingContext2D,players:Player[],platforms:Platform[]
   ctx.fillStyle='#82b1ff';ctx.beginPath();ctx.moveTo(gx+12,gy);ctx.lineTo(gx+42,gy+12);ctx.lineTo(gx+12,gy+24);ctx.closePath();ctx.fill();
   ctx.font='12px Arial';ctx.textAlign='center';ctx.fillText('❄️',gx+20,gy+18);
   ctx.restore();
-  players.forEach((p,i)=>{const ox=i===0?10:CANVAS_W-180;ctx.fillStyle='rgba(0,20,60,0.6)';rr(ctx,ox,8,165,48,8);ctx.fill();ctx.fillStyle='#b3e5fc';ctx.font='bold 13px monospace';ctx.fillText(`P${i+1} ${ICE_CHARS.find(c=>c.id===p.charId)?.name||'Pengu'}`,ox+10,26);ctx.fillStyle='#81d4fa';ctx.font='bold 12px monospace';ctx.fillText(`💎 ${p.coins}`,ox+10,43);ctx.fillStyle='#fff';ctx.fillText(`${p.score}pt`,ox+65,43);});
-  ctx.fillStyle='rgba(0,20,60,0.6)';rr(ctx,CANVAS_W/2-60,8,120,28,8);ctx.fill();ctx.fillStyle='#b3e5fc';ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.fillText(`LEVEL ${level} / ${total}`,CANVAS_W/2,26);ctx.textAlign='left';
+  players.forEach((p,i)=>{const ox=i===0?10:CANVAS_W-180;ctx.fillStyle='rgba(0,20,60,0.6)';rr(ctx,ox,8,165,48,8);ctx.fill();ctx.fillStyle='#b3e5fc';ctx.font='bold 13px monospace';ctx.fillText(`P${i+1} ${ICE_CHARS.find(c=>c.id===p.charId)?.name||'ペング'}`,ox+10,26);ctx.fillStyle='#81d4fa';ctx.font='bold 12px monospace';ctx.fillText(`💎 ${p.coins}`,ox+10,43);ctx.fillStyle='#fff';ctx.fillText(`${p.score}pt`,ox+65,43);});
+  ctx.fillStyle='rgba(0,20,60,0.6)';rr(ctx,CANVAS_W/2-60,8,120,28,8);ctx.fill();ctx.fillStyle='#b3e5fc';ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.fillText(`レベル ${level} / ${total}`,CANVAS_W/2,26);ctx.textAlign='left';
 }
 
 export default function Index() {
@@ -143,13 +143,13 @@ export default function Index() {
   const coinsRef=useRef<Coin[]>([]);const powerupsRef=useRef<Powerup[]>([]);
   const enemiesRef=useRef<Enemy[]>([]);const camXRef=useRef(0);
   const levelRef=useRef(1);const soundRef=useRef(true);const animRef=useRef(0);
-  const levelDataRef=useRef(ICE_LEVELS[0]);
+  const levelDataRef=useRef(ICE_レベルS[0]);
   useEffect(()=>{screenRef.current=screen;},[screen]);useEffect(()=>{soundRef.current=soundOn;},[soundOn]);
   const sfx=useCallback((fn:()=>void)=>{if(soundRef.current)fn();},[]);
-  const loadLevel=useCallback((idx:number,char:string)=>{const data=ICE_LEVELS[idx];levelDataRef.current=data;const{platforms,coins,powerups,enemies}=buildLevel(data);platformsRef.current=platforms;coinsRef.current=coins;powerupsRef.current=powerups;enemiesRef.current=enemies;camXRef.current=0;playersRef.current=[new Player(data.spawnX,data.spawnY,char as CharId,0)];},[]);
+  const loadLevel=useCallback((idx:number,char:string)=>{const data=ICE_レベルS[idx];levelDataRef.current=data;const{platforms,coins,powerups,enemies}=buildLevel(data);platformsRef.current=platforms;coinsRef.current=coins;powerupsRef.current=powerups;enemiesRef.current=enemies;camXRef.current=0;playersRef.current=[new Player(data.spawnX,data.spawnY,char as CharId,0)];},[]);
   const startGame=useCallback((lvl=1)=>{initAudio();levelRef.current=lvl;setCurrentLevel(lvl);loadLevel(lvl-1,p1Char);setScreen('playing');},[loadLevel,p1Char]);
   useEffect(()=>{
-    const down=(e:KeyboardEvent)=>{keysRef.current.add(e.key);if(['ArrowUp',' '].includes(e.key)){e.preventDefault();const p=playersRef.current[0];if(p&&(p.onGround||p.jumpsLeft>0)){p.jump();sfx(sfxJump);}}if(e.key==='Enter'){if(screenRef.current==='level_complete'){const n=levelRef.current+1;if(n<=ICE_LEVELS.length)startGame(n);else setScreen('menu');}if(screenRef.current==='gameover')startGame(levelRef.current);}};
+    const down=(e:KeyboardEvent)=>{keysRef.current.add(e.key);if(['ArrowUp',' '].includes(e.key)){e.preventDefault();const p=playersRef.current[0];if(p&&(p.onGround||p.jumpsLeft>0)){p.jump();sfx(sfxジャンプ);}}if(e.key==='Enter'){if(screenRef.current==='level_complete'){const n=levelRef.current+1;if(n<=ICE_レベルS.length)startGame(n);else setScreen('menu');}if(screenRef.current==='gameover')startGame(levelRef.current);}};
     const up=(e:KeyboardEvent)=>keysRef.current.delete(e.key);window.addEventListener('keydown',down);window.addEventListener('keyup',up);return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);};
   },[sfx,startGame]);
   useEffect(()=>{
@@ -157,7 +157,7 @@ export default function Index() {
     // Ice: slippery movement — store ice friction
     const loop=()=>{
       animRef.current=requestAnimationFrame(loop);const s=screenRef.current;const lvl=levelDataRef.current;
-      if(s!=='playing'){draw(ctx,playersRef.current,platformsRef.current,coinsRef.current,powerupsRef.current,enemiesRef.current,camXRef.current,lvl,levelRef.current,ICE_LEVELS.length);if(s==='level_complete'||s==='gameover'){ctx.fillStyle='rgba(0,0,0,0.72)';ctx.fillRect(0,0,CANVAS_W,CANVAS_H);ctx.textAlign='center';if(s==='level_complete'){ctx.fillStyle='#82b1ff';ctx.font='bold 36px monospace';ctx.fillText('❄️ CLEAR!',CANVAS_W/2,CANVAS_H/2-50);ctx.fillStyle='#fff';ctx.font='16px monospace';ctx.fillText(`Score: ${playersRef.current[0]?.score||0}`,CANVAS_W/2,CANVAS_H/2);ctx.fillStyle='#b3e5fc';ctx.font='14px monospace';ctx.fillText('Press ENTER for next level',CANVAS_W/2,CANVAS_H/2+40);}else{ctx.fillStyle='#ef5350';ctx.font='bold 34px monospace';ctx.fillText('GAME OVER',CANVAS_W/2,CANVAS_H/2-40);ctx.fillStyle='#fff';ctx.font='16px monospace';ctx.fillText(`Score: ${playersRef.current[0]?.score||0}`,CANVAS_W/2,CANVAS_H/2+5);ctx.fillStyle='#82b1ff';ctx.font='14px monospace';ctx.fillText('Press ENTER to retry',CANVAS_W/2,CANVAS_H/2+45);}ctx.textAlign='left';}return;}
+      if(s!=='playing'){draw(ctx,playersRef.current,platformsRef.current,coinsRef.current,powerupsRef.current,enemiesRef.current,camXRef.current,lvl,levelRef.current,ICE_レベルS.length);if(s==='level_complete'||s==='gameover'){ctx.fillStyle='rgba(0,0,0,0.72)';ctx.fillRect(0,0,CANVAS_W,CANVAS_H);ctx.textAlign='center';if(s==='level_complete'){ctx.fillStyle='#82b1ff';ctx.font='bold 36px monospace';ctx.fillText('❄️ CLEAR!',CANVAS_W/2,CANVAS_H/2-50);ctx.fillStyle='#fff';ctx.font='16px monospace';ctx.fillText(`スコア: ${playersRef.current[0]?.score||0}`,CANVAS_W/2,CANVAS_H/2);ctx.fillStyle='#b3e5fc';ctx.font='14px monospace';ctx.fillText('ENTERで次のレベル',CANVAS_W/2,CANVAS_H/2+40);}else{ctx.fillStyle='#ef5350';ctx.font='bold 34px monospace';ctx.fillText('ゲームオーバー',CANVAS_W/2,CANVAS_H/2-40);ctx.fillStyle='#fff';ctx.font='16px monospace';ctx.fillText(`スコア: ${playersRef.current[0]?.score||0}`,CANVAS_W/2,CANVAS_H/2+5);ctx.fillStyle='#82b1ff';ctx.font='14px monospace';ctx.fillText('ENTERで再挑戦',CANVAS_W/2,CANVAS_H/2+45);}ctx.textAlign='left';}return;}
       const keys=keysRef.current;const players=playersRef.current;const platforms=platformsRef.current;
       platforms.forEach(p=>p.update());
       players.forEach(p=>{
@@ -168,7 +168,7 @@ export default function Index() {
         else if(keys.has(p.controls.right)){p.vx+=onIce?0.4:1.8;if(p.vx>4.5)p.vx=4.5;p.facing=1;}
         else p.vx*=onIce?0.97:0.75;
         p.vy+=0.55;if(p.vy>18)p.vy=18;p.x+=p.vx;p.x=Math.max(0,p.x);p.onGround=false;p.y+=p.vy;
-        for(const pl of platforms){if(rectsOverlap({x:p.x,y:p.y,w:p.w,h:p.h},pl)){const prev=p.y+p.h-p.vy;if(p.vy>=0&&prev<=pl.y+2){p.y=pl.y-p.h;p.vy=0;p.onGround=true;p.jumpsLeft=p.maxJumps;}else if(p.vy<0&&p.y>pl.y){p.y=pl.y+pl.h;p.vy=1;}}}
+        for(const pl of platforms){if(rectsOverlap({x:p.x,y:p.y,w:p.w,h:p.h},pl)){const prev=p.y+p.h-p.vy;if(p.vy>=0&&prev<=pl.y+2){p.y=pl.y-p.h;p.vy=0;p.onGround=true;p.jumpsLeft=p.maxジャンプs;}else if(p.vy<0&&p.y>pl.y){p.y=pl.y+pl.h;p.vy=1;}}}
         if(p.y>CANVAS_H+100){if(!p.hasPowerup('shield'))p.alive=false;else p.y=-50;}
         p.animTimer++;if(p.animTimer>8){p.animTimer=0;p.animFrame=(p.animFrame+1)%4;}
         const now=Date.now();p.activePowerups=p.activePowerups.filter(ap=>ap.expiresAt>now);
@@ -181,14 +181,14 @@ export default function Index() {
       if(players.every(p=>!p.alive)){setScreen('gameover');return;}
       coinsRef.current.forEach(c=>c.update());powerupsRef.current.forEach(pu=>pu.update());enemiesRef.current.forEach(e=>e.update(platforms));
       const p1=players[0];if(p1){const t=p1.x-CANVAS_W/3;camXRef.current+=(t-camXRef.current)*0.1;camXRef.current=Math.max(0,Math.min(camXRef.current,lvl.width-CANVAS_W));}
-      draw(ctx,players,platforms,coinsRef.current,powerupsRef.current,enemiesRef.current,camXRef.current,lvl,levelRef.current,ICE_LEVELS.length);
+      draw(ctx,players,platforms,coinsRef.current,powerupsRef.current,enemiesRef.current,camXRef.current,lvl,levelRef.current,ICE_レベルS.length);
     };
     animRef.current=requestAnimationFrame(loop);return()=>cancelAnimationFrame(animRef.current);
   },[sfx]);
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#000520] via-[#050d2e] to-[#000520] flex flex-col items-center justify-center p-4">
       <div className="text-center mb-4">
-        <h1 className="text-4xl md:text-5xl font-black tracking-tight bg-gradient-to-r from-blue-200 via-cyan-300 to-blue-400 bg-clip-text text-transparent">🧊 Ice Cavern</h1>
+        <h1 className="text-4xl md:text-5xl font-black tracking-tight bg-gradient-to-r from-blue-200 via-cyan-300 to-blue-400 bg-clip-text text-transparent">🧊 氷の洞窟</h1>
         <p className="text-blue-400/60 text-sm mt-1">Slippery ice physics · Collect diamonds · 3 frozen levels</p>
       </div>
       <div className="flex flex-col items-center gap-4 select-none">
@@ -196,11 +196,11 @@ export default function Index() {
         {screen==='menu'&&(<div className="flex flex-col items-center gap-4 w-full max-w-sm">
           <div className="flex justify-center gap-2">{ICE_CHARS.map(c=>(<button key={c.id} onClick={()=>setP1Char(c.id)} className={`px-3 py-1 rounded-lg text-xs font-bold border-2 transition-all ${p1Char===c.id?'border-yellow-400 scale-110':'border-gray-600'}`} style={{background:c.accent+'22',color:c.accent}}>{c.name}</button>))}</div>
           <div className="flex gap-3"><button onClick={()=>startGame(1)} className="px-8 py-3 bg-gradient-to-r from-blue-700 to-cyan-700 text-white rounded-xl text-lg font-bold hover:scale-105 transition-transform shadow-lg">❄️ Freeze!</button><button onClick={()=>setSoundOn(s=>!s)} className="px-4 py-3 bg-gray-700 text-white rounded-xl text-sm hover:bg-gray-600">{soundOn?'🔊':'🔇'}</button></div>
-          <p className="text-gray-500 text-xs">Slippery ice! ←→ Move · ↑ Jump · Collect 💎 diamonds</p>
+          <p className="text-gray-500 text-xs">Slippery ice! ←→ 移動 · ↑ ジャンプ · Collect 💎 diamonds</p>
         </div>)}
-        {screen==='playing'&&(<div className="flex flex-col gap-2 md:hidden w-full max-w-xs"><div className="flex justify-center"><button onTouchStart={(e)=>{e.preventDefault();playersRef.current[0]?.jump();sfx(sfxJump);}} className="w-14 h-14 bg-blue-800 rounded-xl text-2xl font-bold text-white flex items-center justify-center">↑</button></div><div className="flex justify-center gap-3"><button onTouchStart={(e)=>{e.preventDefault();keysRef.current.add('ArrowLeft');}} onTouchEnd={(e)=>{e.preventDefault();keysRef.current.delete('ArrowLeft');}} className="w-14 h-14 bg-blue-800 rounded-xl text-2xl font-bold text-white flex items-center justify-center">←</button><button onTouchStart={(e)=>{e.preventDefault();keysRef.current.add('ArrowRight');}} onTouchEnd={(e)=>{e.preventDefault();keysRef.current.delete('ArrowRight');}} className="w-14 h-14 bg-blue-800 rounded-xl text-2xl font-bold text-white flex items-center justify-center">→</button></div></div>)}
-        {screen==='level_complete'&&<button onClick={()=>{const n=currentLevel+1;if(n<=ICE_LEVELS.length)startGame(n);else setScreen('menu');}} className="px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-xl font-bold hover:scale-105">{currentLevel<ICE_LEVELS.length?'Next Level →':'🏠 Menu'}</button>}
-        {screen==='gameover'&&<div className="flex gap-3"><button onClick={()=>startGame(currentLevel)} className="px-6 py-3 bg-gradient-to-r from-blue-700 to-cyan-700 text-white rounded-xl font-bold hover:scale-105">Try Again</button><button onClick={()=>setScreen('menu')} className="px-6 py-3 bg-gray-700 text-white rounded-xl font-bold hover:bg-gray-600">Menu</button></div>}
+        {screen==='playing'&&(<div className="flex flex-col gap-2 md:hidden w-full max-w-xs"><div className="flex justify-center"><button onTouchStart={(e)=>{e.preventDefault();playersRef.current[0]?.jump();sfx(sfxジャンプ);}} className="w-14 h-14 bg-blue-800 rounded-xl text-2xl font-bold text-white flex items-center justify-center">↑</button></div><div className="flex justify-center gap-3"><button onTouchStart={(e)=>{e.preventDefault();keysRef.current.add('ArrowLeft');}} onTouchEnd={(e)=>{e.preventDefault();keysRef.current.delete('ArrowLeft');}} className="w-14 h-14 bg-blue-800 rounded-xl text-2xl font-bold text-white flex items-center justify-center">←</button><button onTouchStart={(e)=>{e.preventDefault();keysRef.current.add('ArrowRight');}} onTouchEnd={(e)=>{e.preventDefault();keysRef.current.delete('ArrowRight');}} className="w-14 h-14 bg-blue-800 rounded-xl text-2xl font-bold text-white flex items-center justify-center">→</button></div></div>)}
+        {screen==='level_complete'&&<button onClick={()=>{const n=currentLevel+1;if(n<=ICE_レベルS.length)startGame(n);else setScreen('menu');}} className="px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-xl font-bold hover:scale-105">{currentLevel<ICE_レベルS.length?'次のレベル →':'🏠 Menu'}</button>}
+        {screen==='gameover'&&<div className="flex gap-3"><button onClick={()=>startGame(currentLevel)} className="px-6 py-3 bg-gradient-to-r from-blue-700 to-cyan-700 text-white rounded-xl font-bold hover:scale-105">もう一度</button><button onClick={()=>setScreen('menu')} className="px-6 py-3 bg-gray-700 text-white rounded-xl font-bold hover:bg-gray-600">メニュー</button></div>}
       </div>
     </div>
   );
